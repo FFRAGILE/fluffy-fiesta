@@ -1,0 +1,124 @@
+ <!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Dooni</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    <div class="rgb-background"></div>
+
+    <div class="container">
+        <!-- Theme selector -->
+        <div class="theme-section" id="themeSection">
+            <div class="theme-box" id="themeBox">
+                <div class="theme-center"></div>
+                <div class="theme-options" id="themeOptions">
+                    <div class="theme-circle rgb" data-index="0" style="--i:0"></div>
+                    <div class="theme-circle green" data-index="1" style="--i:1"></div>
+                    <div class="theme-circle blue" data-index="2" style="--i:2"></div>
+                    <div class="theme-circle purple" data-index="3" style="--i:3"></div>
+                    <div class="theme-circle custom" id="customThemeBtn" style="--i:4">✨</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Box navigator -->
+        <div class="box-navigator" id="boxNavigator">
+            <div class="navigator-label">📦 Boxes</div>
+            <div class="navigator-list" id="navigatorList"></div>
+        </div>
+
+        <!-- Header -->
+        <section class="main-section header-section" id="mainHeader">
+            <div class="wave-light left"></div>
+            <div class="wave-light right"></div>
+            <h1 class="header-title">welcome</h1>
+            <div id="clock" class="header-clock">--:--</div>
+            <div class="header-stats">
+                <span>📦 <span id="boxCount">0</span> Boxes</span>
+                <span>🔗 <span id="linkCount">0</span> Links</span>
+            </div>
+        </section>
+
+        <!-- Search & Controls -->
+        <section class="main-section controls-section">
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search links & boxes... (Ctrl+F)" oninput="liveSearch()">
+            </div>
+            <div class="controls">
+                <button class="btn" onclick="addNewBox()">＋ New Box</button>
+                <button class="btn" onclick="exportData()">💾 Export</button>
+                <button class="btn" onclick="importData()">📥 Import</button>
+                <button class="btn" onclick="clearAll()">🗑️ Clear All</button>
+                <button class="view-mode-btn" onclick="cycleViewMode()" id="viewModeBtn">Grid</button>
+            </div>
+        </section>
+
+        <!-- Boxes -->
+        <section class="main-section boxes-section">
+            <div id="boxesContainer" class="boxes-container"></div>
+        </section>
+    </div>
+
+    <!-- Custom Theme Modal -->
+    <div class="custom-theme-modal" id="customThemeModal">
+        <div class="custom-theme-modal-inner">
+            <h2 style="color:#fff; margin-bottom:20px;">🎨 Custom Theme Creator</h2>
+            <div class="live-preview" id="livePreview">
+                <div class="preview-circle"></div>
+                <span>Live Preview</span>
+            </div>
+            <div class="color-pickers">
+                <div class="color-pick-group">
+                    <label>Primary Color</label>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="customPrimary" value="#667eea" oninput="updateLivePreview()">
+                        <input type="text" id="customPrimaryHex" value="#667eea" class="hex-input" oninput="syncColorFromHex('primary')">
+                    </div>
+                </div>
+                <div class="color-pick-group">
+                    <label>Secondary Color</label>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="customSecondary" value="#764ba2" oninput="updateLivePreview()">
+                        <input type="text" id="customSecondaryHex" value="#764ba2" class="hex-input" oninput="syncColorFromHex('secondary')">
+                    </div>
+                </div>
+            </div>
+            <div class="preset-colors">
+                <span style="color:#aaa; font-size:12px;">Quick Picks:</span>
+                <div class="preset-grid">
+                    <button class="preset-btn" style="background:#667eea;" onclick="setCustomColors('#667eea','#764ba2')"></button>
+                    <button class="preset-btn" style="background:#2ecc71;" onclick="setCustomColors('#2ecc71','#27ae60')"></button>
+                    <button class="preset-btn" style="background:#3498db;" onclick="setCustomColors('#3498db','#2980b9')"></button>
+                    <button class="preset-btn" style="background:#9b59b6;" onclick="setCustomColors('#9b59b6','#8e44ad')"></button>
+                    <button class="preset-btn" style="background:#e74c3c;" onclick="setCustomColors('#e74c3c','#c0392b')"></button>
+                    <button class="preset-btn" style="background:#f39c12;" onclick="setCustomColors('#f39c12','#e67e22')"></button>
+                    <button class="preset-btn" style="background:#1abc9c;" onclick="setCustomColors('#1abc9c','#16a085')"></button>
+                    <button class="preset-btn" style="background:#e91e63;" onclick="setCustomColors('#e91e63','#c2185b')"></button>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="apply-btn" onclick="applyCustomTheme()">✨ Apply Theme</button>
+                <button class="cancel-btn" onclick="closeCustomModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prompt Modal -->
+    <div class="prompt-modal" id="promptModal">
+        <div class="prompt-modal-inner">
+            <p id="promptMessage" style="color:#fff; margin-bottom:15px;"></p>
+            <input type="text" id="promptInput" class="prompt-input" placeholder="">
+            <div class="prompt-buttons">
+                <button id="promptOk">OK</button>
+                <button id="promptCancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
